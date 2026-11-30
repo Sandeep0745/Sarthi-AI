@@ -1,0 +1,64 @@
+# Sarthi AI — `docker compose up` starts a keyless demo with zero setup (no .env, no keys).
+# Optional: copy .env.example to .env and add keys for live AI / full voice.
+# Optional team test helpline: set SARTHI_TRANSPORT=testline in .env and run `docker compose --profile testline up`.
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SARTHI_DB_PATH: /data/sarthi.db
+      SARTHI_CORS_ORIGINS: ${SARTHI_CORS_ORIGINS:-http://localhost:3000}
+      # only used when SARTHI_TRANSPORT=testline; "testline" is the service name on the Compose network
+      SARTHI_TESTLINE_URL: ${SARTHI_TESTLINE_URL:-http://testline:8090}
+      # usability rows for the Judge Control Room; add eval/usability/results.csv for real participants, no code change
+      SARTHI_USABILITY_DIR: /usability
+    volumes:
+      - sarthi-data:/data
+      - ./eval/usability:/usability:ro
+    expose:
+      - "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health',timeout=3).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Optional, off by default. A separate text-protocol test helpline with its own menu and ledger (no audio).
+  testline:
+    profiles: ["testline"]
+    build: ./backend
+    command: ["uvicorn", "testline.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8090"]
+    environment:
+      TESTLINE_DB: /data/testline.db
+      TESTLINE_MENU: ${TESTLINE_MENU:-standard}
+      TESTLINE_DROP_AFTER_REGISTER: ${TESTLINE_DROP_AFTER_REGISTER:-0}
+    volumes:
+      - testline-data:/data
+    expose:
+      - "8090"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://localhost:8090/info',timeout=3).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+volumes:
+  sarthi-data:
+  testline-data:

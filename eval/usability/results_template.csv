@@ -1,0 +1,2 @@
+participant,age,complaint,language,completed,time_s,taps,typed_words,speech_errors,understood_consent,understood_safety,independent_completion,data_type,notes
+R01,,,,,,,,,,,,real,copy to results.csv and fill one row per real participant; delete this example row

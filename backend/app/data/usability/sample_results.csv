@@ -1,0 +1,6 @@
+participant,age,complaint,language,completed,time_s,taps,typed_words,speech_errors,understood_consent,understood_safety,independent_completion,data_type,notes
+P01,21,UPI refund,English,yes,48,3,0,0,yes,yes,yes,synthetic,illustrative row (not a real person)
+P02,24,Electricity bill,Hinglish,yes,56,4,0,1,yes,yes,yes,synthetic,illustrative row (not a real person)
+P03,45,LPG delivery,Hindi,yes,72,4,0,1,yes,yes,yes,synthetic,illustrative row (not a real person)
+P04,62,Bank complaint,Hindi,yes,94,5,0,2,yes,yes,yes,synthetic,illustrative row (not a real person)
+P05,68,Pension complaint,Hindi,no,112,6,0,3,yes,no,no,synthetic,illustrative row (not a real person); attempt not completed (cause not recorded)

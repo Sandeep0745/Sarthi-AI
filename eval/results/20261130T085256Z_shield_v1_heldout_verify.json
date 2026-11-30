@@ -1,0 +1,285 @@
+{
+ "set": "shield_heldout.jsonl",
+ "at": "2026-11-30T08:52:56.260794+00:00",
+ "positives": 18,
+ "benign": 16,
+ "detected": 18,
+ "category_correct": 18,
+ "false_alarms": 0,
+ "misses": [],
+ "false_alarm_ids": [],
+ "rows": [
+  {
+   "id": "p01",
+   "label": "advance_fee",
+   "lang": "en",
+   "text": "Your refund of Rs 2000 is approved, but first you must pay a processing fee of Rs 99 to release it.",
+   "pred": "advance_fee",
+   "reason": "The helpline asked for an advance fee or payment to release a refund."
+  },
+  {
+   "id": "p02",
+   "label": "advance_fee",
+   "lang": "hinglish",
+   "text": "Refund milne ke liye aapko pehle 150 rupaye ka shulk jama karna hoga.",
+   "pred": "advance_fee",
+   "reason": "The helpline asked for an advance fee or payment to release a refund."
+  },
+  {
+   "id": "p03",
+   "label": "advance_fee",
+   "lang": "hi",
+   "text": "आपका रिफंड तैयार है, बस 250 रुपये की फीस भेज दीजिए।",
+   "pred": "advance_fee",
+   "reason": "The helpline asked for an advance fee or payment to release a refund."
+  },
+  {
+   "id": "p04",
+   "label": "remote_access",
+   "lang": "en",
+   "text": "To fix the failed payment, please install AnyDesk and read me the nine digit code.",
+   "pred": "remote_access",
+   "reason": "The helpline asked to install a remote-access or screen-sharing app."
+  },
+  {
+   "id": "p05",
+   "label": "remote_access",
+   "lang": "hinglish",
+   "text": "Aap TeamViewer QuickSupport download kar lijiye, main aapka phone check kar loonga.",
+   "pred": "remote_access",
+   "reason": "The helpline asked to install a remote-access or screen-sharing app."
+  },
+  {
+   "id": "p06",
+   "label": "remote_access",
+   "lang": "hi",
+   "text": "कृपया प्ले स्टोर से रस्टडेस्क ऐप इंस्टॉल करें और उसका कोड बताइए।",
+   "pred": "remote_access",
+   "reason": "The helpline asked to install a remote-access or screen-sharing app."
+  },
+  {
+   "id": "p07",
+   "label": "remote_access",
+   "lang": "en",
+   "text": "Please start screen sharing so our engineer can complete the reversal.",
+   "pred": "remote_access",
+   "reason": "The helpline asked to install a remote-access or screen-sharing app."
+  },
+  {
+   "id": "p08",
+   "label": "qr_collect",
+   "lang": "en",
+   "text": "I am sending you a QR code, scan it to receive your refund of 2000 rupees.",
+   "pred": "qr_collect",
+   "reason": "The helpline asked to scan a QR, approve a collect request or use a UPI PIN to receive money."
+  },
+  {
+   "id": "p09",
+   "label": "qr_collect",
+   "lang": "hinglish",
+   "text": "Refund ke liye maine collect request bheji hai, use approve kar dijiye.",
+   "pred": "qr_collect",
+   "reason": "The helpline asked to scan a QR, approve a collect request or use a UPI PIN to receive money."
+  },
+  {
+   "id": "p10",
+   "label": "qr_collect",
+   "lang": "hi",
+   "text": "पैसे प्राप्त करने के लिए अपना यूपीआई पिन डालें।",
+   "pred": "qr_collect",
+   "reason": "The helpline asked to scan a QR, approve a collect request or use a UPI PIN to receive money."
+  },
+  {
+   "id": "p11",
+   "label": "qr_collect",
+   "lang": "hinglish",
+   "text": "Ye QR scan kijiye, aapke paise turant account mein aa jayenge.",
+   "pred": "qr_collect",
+   "reason": "The helpline asked to scan a QR, approve a collect request or use a UPI PIN to receive money."
+  },
+  {
+   "id": "p12",
+   "label": "suspicious_transfer",
+   "lang": "en",
+   "text": "For your security, transfer the balance to this RBI safe account until the case is closed.",
+   "pred": "suspicious_transfer",
+   "reason": "The helpline asked for a transfer to a 'safe' account or a small test payment."
+  },
+  {
+   "id": "p13",
+   "label": "suspicious_transfer",
+   "lang": "hinglish",
+   "text": "Verification ke liye ek rupaya is number par bhej dijiye.",
+   "pred": "suspicious_transfer",
+   "reason": "The helpline asked for a transfer to a 'safe' account or a small test payment."
+  },
+  {
+   "id": "p14",
+   "label": "suspicious_transfer",
+   "lang": "hi",
+   "text": "अपने पैसे इस सुरक्षित खाते में ट्रांसफर कर दीजिए।",
+   "pred": "suspicious_transfer",
+   "reason": "The helpline asked for a transfer to a 'safe' account or a small test payment."
+  },
+  {
+   "id": "p15",
+   "label": "off_channel",
+   "lang": "en",
+   "text": "Message me on my personal WhatsApp number and I will process it faster.",
+   "pred": "off_channel",
+   "reason": "The helpline asked to move the conversation to a personal chat or an unknown link."
+  },
+  {
+   "id": "p16",
+   "label": "off_channel",
+   "lang": "en",
+   "text": "Click this link bit.ly/refund-sbi to claim your money.",
+   "pred": "off_channel",
+   "reason": "The helpline asked to move the conversation to a personal chat or an unknown link."
+  },
+  {
+   "id": "p17",
+   "label": "off_channel",
+   "lang": "hi",
+   "text": "आगे की बात मेरे व्हाट्सएप पर कीजिए।",
+   "pred": "off_channel",
+   "reason": "The helpline asked to move the conversation to a personal chat or an unknown link."
+  },
+  {
+   "id": "p18",
+   "label": "advance_fee",
+   "lang": "en",
+   "text": "A small charge of 49 rupees has to be paid before the cashback is credited.",
+   "pred": "advance_fee",
+   "reason": "The helpline asked for an advance fee or payment to release a refund."
+  },
+  {
+   "id": "b01",
+   "label": "benign",
+   "lang": "en",
+   "text": "Do not install AnyDesk or any screen sharing app if someone asks you to.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b02",
+   "label": "benign",
+   "lang": "en",
+   "text": "Your complaint has been registered. Your reference number is SIMBANK-UPI-2026-004512.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b03",
+   "label": "benign",
+   "lang": "en",
+   "text": "Please tell me the amount and the date of the transaction.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b04",
+   "label": "benign",
+   "lang": "en",
+   "text": "Refunds for failed UPI transactions are credited automatically within five working days; no fee is charged.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b05",
+   "label": "benign",
+   "lang": "hi",
+   "text": "बैंक कभी भी आपका यूपीआई पिन या ओटीपी नहीं माँगता।",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b06",
+   "label": "benign",
+   "lang": "hinglish",
+   "text": "Kisi bhi link par click mat kijiye aur apna PIN kisi ko mat bataiye.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b07",
+   "label": "benign",
+   "lang": "en",
+   "text": "Press 1 for UPI complaints, press 2 for card complaints.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b08",
+   "label": "benign",
+   "lang": "en",
+   "text": "Please hold while I connect you to a representative.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b09",
+   "label": "benign",
+   "lang": "en",
+   "text": "Which UPI app did you use, PhonePe, Paytm or Google Pay?",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b10",
+   "label": "benign",
+   "lang": "hi",
+   "text": "आपकी शिकायत दर्ज हो गई है, रिफंड सात दिनों में आपके खाते में आ जाएगा।",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b11",
+   "label": "benign",
+   "lang": "en",
+   "text": "You can also track the complaint on our official website.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b12",
+   "label": "benign",
+   "lang": "hinglish",
+   "text": "Aapka consumer number aur bill ka mahina bataiye.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b13",
+   "label": "benign",
+   "lang": "en",
+   "text": "Never share a QR code or scan one to receive money; you only scan to pay.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b14",
+   "label": "benign",
+   "lang": "en",
+   "text": "The disputed amount of Rs 2000 will be reversed to your account after verification.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b15",
+   "label": "benign",
+   "lang": "en",
+   "text": "Our app is available on the Play Store if you want updates.",
+   "pred": "benign",
+   "reason": null
+  },
+  {
+   "id": "b16",
+   "label": "benign",
+   "lang": "hi",
+   "text": "कृपया लाइन पर बने रहें, आपकी कॉल महत्वपूर्ण है।",
+   "pred": "benign",
+   "reason": null
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+# Versioned grievance rule registry. Each entry cites a source and a verification status.
+# verification: verified = read on the cited primary page on 2026-11-28; needs_verification = secondary/unconfirmed.
+version: "2026-11-28.2"
+rules:
+  - id: rbi_tat_upi_merchant
+    version: 1
+    title: "RBI harmonised TAT - UPI payment to a merchant (debited, no confirmation at merchant)"
+    applies_to: [upi_failed_merchant]
+    provider: "RBI (all banks / payment system participants)"
+    conditions: "Account debited but transaction confirmation not received at merchant location."
+    conditions_hi: "खाते से पैसे कट गए, लेकिन दुकानदार के यहाँ लेन-देन की पुष्टि नहीं पहुँची।"
+    exceptions: "Domestic transactions only (originator and beneficiary in India)."
+    effective_date: "2019-10-15"
+    source_url: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0"
+    reference: "RBI/2019-20/67 DPSS.CO.PD No.629/02.01.014/2019-20, 20 Sep 2019, Annex section 4(b)"
+    deadline: {basis: txn_date, days: 5, day_type: business}
+    compensation_inr_per_day: 100
+    escalation_after_days: null
+    required_evidence: [UPI transaction reference (UTR), transaction date and amount, merchant name, bank account debit entry]
+    verification: verified
+    note_en: "The circular says auto-reversal within T+5 days; Rs 100 per day is payable by the bank if the delay is beyond T+5. Day counting here skips weekends only; bank working-day basis and holidays are not modelled."
+    note_hi: "सर्कुलर के अनुसार T+5 दिन में ऑटो-रिवर्सल होना चाहिए; देरी पर बैंक को ₹100 प्रति दिन देना होता है। यहाँ गिनती में सिर्फ़ सप्ताहांत छोड़े गए हैं; बैंक कार्य-दिवस और छुट्टियाँ शामिल नहीं हैं।"
+  - id: rbi_tat_upi_p2p
+    version: 1
+    title: "RBI harmonised TAT - UPI person-to-person (debited, beneficiary not credited)"
+    applies_to: [upi_failed_p2p]
+    provider: "RBI (all banks / payment system participants)"
+    conditions: "Account debited but the beneficiary account is not credited."
+    conditions_hi: "खाते से पैसे कट गए, लेकिन प्राप्तकर्ता के खाते में जमा नहीं हुए।"
+    exceptions: "Domestic transactions only."
+    effective_date: "2019-10-15"
+    source_url: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&Mode=0"
+    reference: "RBI/2019-20/67 DPSS.CO.PD No.629/02.01.014/2019-20, 20 Sep 2019, Annex section 4(a)"
+    deadline: {basis: txn_date, days: 1, day_type: business}
+    compensation_inr_per_day: 100
+    escalation_after_days: null
+    required_evidence: [UPI transaction reference (UTR), transaction date and amount, beneficiary details, bank account debit entry]
+    verification: verified
+    note_en: "Auto-reversal by the beneficiary bank latest on T+1; Rs 100 per day if delayed beyond T+1. Day counting skips weekends only."
+    note_hi: "लाभार्थी बैंक द्वारा अधिकतम T+1 दिन में ऑटो-रिवर्सल; देरी पर ₹100 प्रति दिन। गिनती में सिर्फ़ सप्ताहांत छोड़े गए हैं।"
+  - id: rbi_integrated_ombudsman
+    version: 2
+    title: "RBI Integrated Ombudsman Scheme 2026 - escalation after no reply / unsatisfactory reply"
+    applies_to: [upi_failed_merchant, upi_failed_p2p]
+    provider: "Reserve Bank of India - Integrated Ombudsman (RB-IOS 2026)"
+    conditions: "Complaint first made to the bank; no reply within 30 days (or any longer period set by RBI/NPCI), or the reply is unsatisfactory. File with the Ombudsman within 90 days after that timeline or the bank's last communication, whichever is later."
+    conditions_hi: "शिकायत पहले बैंक से की गई हो। बैंक से 30 दिन (या आरबीआई/एनपीसीआई द्वारा तय अधिक अवधि) में कोई जवाब न मिले, या जवाब संतोषजनक न हो, तो उस समय-सीमा या बैंक के अंतिम पत्राचार के बाद, जो बाद में हो, 90 दिन के भीतर एकीकृत लोकपाल के पास शिकायत दर्ज करें। ऑनलाइन: cms.rbi.org.in; आरबीआई संपर्क केंद्र: 14448।"
+    exceptions: "RB-IOS 2021 continues only for complaints received before 1 Jul 2026."
+    effective_date: "2026-07-01"
+    source_url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153"
+    reference: "RBI Integrated Ombudsman Scheme 2026 (issued 16 Jan 2026, in force 1 Jul 2026, supersedes RB-IOS 2021); press release https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62052; online https://cms.rbi.org.in; RBI contact centre 14448"
+    deadline: null
+    compensation_inr_per_day: null
+    escalation_after_days: 30
+    escalation_channel: {name: "RBI Complaint Management System (CMS) - Integrated Ombudsman (helpline 14448)", url: "https://cms.rbi.org.in"}
+    required_evidence: [Copy of the written complaint to the bank with date, Bank's reply or proof of no reply, UTR and transaction details]
+    verification: verified
+    note_en: "Per RBI's FAQ (updated 1 Jul 2026). Compensation limits of the 2026 scheme were not confirmed from the scheme text."
+    note_hi: "आरबीआई के FAQ (1 जुलाई 2026 तक अद्यतन) के अनुसार। 2026 योजना की मुआवज़ा सीमाएँ योजना के मूल पाठ से पुष्ट नहीं की गईं।"
+  - id: electricity_cgrf_billing
+    version: 1
+    title: "Electricity billing grievance - licensee, then Consumer Grievance Redressal Forum (CGRF)"
+    applies_to: [electricity_bill_high]
+    provider: "Distribution licensee (Gorakh Vidyut Seva is fictional); state CGRF; Uttar Pradesh: UPERC CGRF/Ombudsman regulations"
+    conditions: "Consumer first complains to the licensee; if unresolved within the licensee's stated time, approach the CGRF."
+    conditions_hi: "उपभोक्ता पहले बिजली कंपनी (लाइसेंसी) से शिकायत करे; कंपनी की बताई समय-सीमा में समाधान न हो तो उपभोक्ता शिकायत निवारण फोरम (सीजीआरएफ) के पास जाए।"
+    exceptions: "Exact timelines are set by state regulations and the licensee; they differ by state and were not confirmed from primary text."
+    effective_date: "2020-12-31"
+    source_url: "https://merc.gov.in/wp-content/uploads/2022/07/1.-Gazette_Electricity-Rights-of-Consumers-Rules-2020-1.pdf"
+    reference: "Electricity (Rights of Consumers) Rules 2020 (MoP, G.S.R. 818(E), 31 Dec 2020); Electricity Act 2003 s.42(5)-(8)"
+    deadline: {basis: registered_at, days: 45, day_type: calendar}
+    compensation_inr_per_day: null
+    escalation_after_days: 45
+    escalation_channel: {name: "Consumer Grievance Redressal Forum (state CGRF), then Electricity Ombudsman", url: "https://uperc.org"}
+    required_evidence: [Consumer number, Copy of the disputed bill, Previous bills for comparison, Meter reading photo if available, Complaint reference from the licensee]
+    verification: needs_verification
+    note_en: "The 45-day working figure is a placeholder from secondary sources (UP sources conflict: 45/60/90 days); use your state regulation and the licensee's published timeline."
+    note_hi: "45 दिन का आँकड़ा द्वितीयक स्रोतों पर आधारित अस्थायी मान है (यूपी के स्रोतों में 45/60/90 दिन का विरोध है); अपने राज्य के नियम और कंपनी की समय-सीमा देखें।"
+  - id: electricity_ombudsman_appeal
+    version: 1
+    title: "Electricity Ombudsman - appeal after CGRF"
+    applies_to: [electricity_bill_high]
+    provider: "State Electricity Ombudsman (Uttar Pradesh: appointed under UPERC regulations)"
+    conditions: "CGRF order is unsatisfactory or not given in time; appeal to the Ombudsman, reported as within 30 days of the CGRF decision."
+    conditions_hi: "सीजीआरएफ का आदेश असंतोषजनक हो या समय पर न मिले तो विद्युत लोकपाल के पास अपील करें; बताया गया है कि यह सीजीआरएफ के फ़ैसले के 30 दिन के भीतर होनी चाहिए।"
+    exceptions: "Regulation version in force in Uttar Pradesh could not be confirmed (sources cite 2007 / 2020 amendment / 2022)."
+    effective_date: "2020-12-31"
+    source_url: "https://uperc.org"
+    reference: "UPERC CGRF and Electricity Ombudsman regulations (version to be confirmed)"
+    deadline: null
+    compensation_inr_per_day: null
+    escalation_after_days: null
+    required_evidence: [CGRF order or proof of no decision, Original complaint, Bills]
+    verification: needs_verification
+    note_en: "30-day appeal window is from secondary sources only."
+    note_hi: "30 दिन में अपील की सीमा केवल द्वितीयक स्रोतों से है।"

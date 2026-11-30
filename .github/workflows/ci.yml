@@ -1,0 +1,64 @@
+name: CI
+
+# Keyless only: no secrets are used. Live Claude / ElevenLabs tests are opt-in (pytest -m live) and run locally.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+
+  eval:
+    runs-on: ubuntu-latest
+    needs: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --project backend
+      - name: Navigator matrix (keyless, adaptive vs fixed-path baseline)
+        run: uv run --project backend python eval/run_nav_matrix.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  compose:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keyless docker compose smoke test
+        run: |
+          docker compose up --build -d
+          for i in $(seq 1 60); do curl -fsS http://localhost:3000/api/health && break; sleep 3; done
+          curl -fsS http://localhost:3000/api/health | grep -q '"mode":"keyless"'
+          curl -fsS http://localhost:3000/ >/dev/null
+      - if: always()
+        run: docker compose logs --tail=100; docker compose down -v

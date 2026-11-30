@@ -1,0 +1,23 @@
+{
+ "synthetic": {
+  "label": "Synthetic usability data — demonstration only. Real participant validation pending.",
+  "metrics": {
+   "participants": 5,
+   "completed": 4,
+   "completion_rate_pct": 80.0,
+   "avg_success_time_s": 67.5,
+   "median_success_time_s": 64.0,
+   "avg_taps_all": 4.4,
+   "avg_speech_errors": 1.4,
+   "typed_words_total": 0,
+   "zero_typing_rate_pct": 100.0,
+   "consent_understanding_pct": 100.0,
+   "safety_understanding_pct": 80.0,
+   "independent_completion_pct": 80.0,
+   "not_completed": [
+    "P05"
+   ]
+  }
+ },
+ "real": null
+}

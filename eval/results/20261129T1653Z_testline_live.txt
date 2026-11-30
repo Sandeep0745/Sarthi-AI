@@ -1,0 +1,12 @@
+Cross-process test helpline check, 2026-11-29 16:53 UTC, Windows 11 PC, keyless backend.
+testline: uvicorn testline.app:create_app --factory --port 8090, TESTLINE_MENU=reordered, TESTLINE_DROP_AFTER_REGISTER=1
+backend : SARTHI_TRANSPORT=testline SARTHI_TESTLINE_URL=http://localhost:8090, port 8043
+script  : eval/testline_live_check.py
+Output (verbatim):
+consent destination: Sarthi Team Test Helpline (Simulated)
+run: {'run_id': 'run_23f58cd977e8', 'duplicate': False}
+sarthi state: registered recovery: {'status': 'recovered', 'run_id': 'run_23f58cd977e8', 'reference_id': 'TTL-UPI-2026-575455', 'checked_at': '2026-11-29T16:53:15+00:00'}
+sarthi reference: TTL-UPI-2026-575455
+testline ledger : {'references': ['TTL-UPI-2026-575455']}
+testline info   : {'institution': {'id': 'team_testline', 'name': 'Sarthi Team Test Helpline (Simulated)'}, 'menu': 'reordered', 'drop_after_register': True, 'protocol': 'http-text', 'audio': False}
+Both processes ran on the same PC (localhost). Text protocol only; no audio crossed the boundary.
