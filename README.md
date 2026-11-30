@@ -12,6 +12,12 @@ brings back a verified reference number, and explains the citizen's rights and n
 
 Built by **Team HashForge** for the Scaler × Wispr Flow **"India Runs on Voice"** hackathon.
 
+## Demo video
+
+[![Sarthi AI demo walkthrough (2:55)](https://img.youtube.com/vi/2zWTf4rXgRw/hqdefault.jpg)](https://youtu.be/2zWTf4rXgRw)
+
+**Watch on YouTube:** https://youtu.be/2zWTf4rXgRw (2:55)
+
 <!-- VOICE-EDIT README: dictate the final "Why Sarthi" paragraph below (replace the text between the markers). -->
 **Why Sarthi.** Helplines make people press numbers, wait on hold and repeat themselves; it is hardest for older and
 less-literate citizens. Sarthi lets a citizen say the problem once, checks it back with them, asks permission for exactly what
@@ -49,7 +55,7 @@ PowerShell: `$env:BACKEND_URL="http://localhost:8000"; npx next start -p 3000`.
    stops the call. Pick **ਪੰਜਾਬੀ** (or Tamil, Bengali…) in the language menu to repeat in another language.
 
 Typing works everywhere voice does. Full judge path: [`docs/JUDGE_WALKTHROUGH.md`](docs/JUDGE_WALKTHROUGH.md).
-Demo video (2:55): [`video/Sarthi_AI_walkthrough_2m55s.mp4`](video/Sarthi_AI_walkthrough_2m55s.mp4).
+Demo video (2:55): [YouTube](https://youtu.be/2zWTf4rXgRw) · local copy [`video/Sarthi_AI_walkthrough_2m55s.mp4`](video/Sarthi_AI_walkthrough_2m55s.mp4).
 
 ## Features
 - **Voice-first, no paid key:** browser speech recognition (`hi-IN`, `en-IN` and each Indian locale), route shown before you
