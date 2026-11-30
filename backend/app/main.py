@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import re
 import json
 import logging
@@ -105,8 +106,12 @@ def create_app(settings: Settings | None = None, service: Service | None = None)
     app.state.svc = svc
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"])
 
+    trust_fwd = os.environ.get("SARTHI_TRUST_FORWARDED") == "1"  # set only behind a trusted edge proxy (production)
+
     def limit(request: Request):
         ip = request.client.host if request.client else "unknown"
+        if trust_fwd and request.headers.get("x-forwarded-for"):
+            ip = request.headers["x-forwarded-for"].split(",")[0].strip() or ip  # leftmost entry: client IP set by the edge
         if not limiter.allow(ip):
             raise ServiceError(429, "rate_limited", "Too many requests; slow down.")
 

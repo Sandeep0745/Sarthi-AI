@@ -24,6 +24,11 @@ less-literate citizens. Sarthi lets a citizen say the problem once, checks it ba
 will be shared, and makes the call for them.
 <!-- /VOICE-EDIT README -->
 
+## Live demo
+
+**https://sarthi-ai-amber.vercel.app** — public, no login and no API keys needed. Citizen flow: `/file` · Judge Control Room: `/control` · backend health: [`/api/health`](https://sarthi-ai-backend-production.up.railway.app/api/health).
+The hosted demo runs in keyless mode; every helpline, institution and reference number is simulated.
+
 ## Quickstart
 ```bash
 docker compose up
@@ -131,6 +136,24 @@ All variables are optional; copy `.env.example` to `.env` and use placeholders s
 
 Optional test helpline (separate service, text protocol, no audio): `docker compose --profile testline up` with
 `SARTHI_TRANSPORT=testline` — see [`docs/TESTLINE.md`](docs/TESTLINE.md).
+
+### Production deployment
+
+The Next.js frontend runs on Vercel and proxies `/api/*` to the FastAPI backend, which runs from `backend/Dockerfile` on Railway
+with a persistent volume at `/data` for SQLite. The backend holds live calls as in-process tasks and streams events over SSE,
+so it needs a long-running container rather than serverless functions.
+
+| Where | Variable | Value |
+|---|---|---|
+| Vercel | `BACKEND_URL` | the backend's public URL |
+| Railway | `PORT` | `8000` |
+| Railway | `SARTHI_CORS_ORIGINS` | the Vercel URL |
+| Railway | `SARTHI_TRUST_FORWARDED` | `1` (rate limit per real client IP behind the proxies) |
+| Railway | `SARTHI_RATE_LIMIT_PER_MIN` | `30` |
+| Railway (optional) | `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN`, `ELEVENLABS_API_KEY` | enables live AI / server voice, capped at $0.50 of Claude per session and by `ELEVENLABS_CHAR_BUDGET` |
+
+Deploy the backend with `railway up --no-gitignore` from `backend/` (`.railwayignore` keeps local caches out) and the
+frontend with `vercel --prod` from `frontend/`.
 
 ## Evaluation results
 Measured on simulated helplines and developer-written text; raw files in `eval/results/`, index in
