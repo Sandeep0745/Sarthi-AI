@@ -26,8 +26,22 @@ will be shared, and makes the call for them.
 
 ## Live demo
 
-**https://sarthi-ai-amber.vercel.app** — public, no login and no API keys needed. Citizen flow: `/file` · Judge Control Room: `/control` · backend health: [`/api/health`](https://sarthi-ai-backend-production.up.railway.app/api/health).
-The hosted demo runs in keyless mode; every helpline, institution and reference number is simulated.
+Public, no login and no API keys needed. Every helpline, institution and reference number is simulated.
+
+| What | Link |
+|---|---|
+| Home | https://sarthi-ai-amber.vercel.app |
+| File a complaint by voice (citizen flow) | https://sarthi-ai-amber.vercel.app/file |
+| Sarthi Shield demo (scam helpline) | https://sarthi-ai-amber.vercel.app/file?helpline=scam |
+| Adaptive IVR demo (changed menu / chaotic helpline) | [reordered](https://sarthi-ai-amber.vercel.app/file?helpline=reordered) · [chaos](https://sarthi-ai-amber.vercel.app/file?helpline=chaos) |
+| My complaints (tracker) | https://sarthi-ai-amber.vercel.app/complaints |
+| Judge Control Room (timeline, metrics, Shield evaluation, usability) | https://sarthi-ai-amber.vercel.app/control |
+| Backend health | https://sarthi-ai-backend-production.up.railway.app/api/health |
+| Demo video | https://youtu.be/2zWTf4rXgRw |
+| Source code | https://github.com/Sandeep0745/Sarthi-AI |
+
+The hosted demo uses the rules-based keyless agent with ElevenLabs server speech (budget-capped); browser speech is the
+fallback. Complaints are private to each browser.
 
 ## Quickstart
 ```bash
